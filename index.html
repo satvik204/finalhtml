@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Women Safety System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style.css">
+
+<!-- ✅ Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+</head>
+
+<body>
+
+<h1 class="title">Women Safety System</h1>
+
+<div class="container">
+
+    <!-- ✅ LIVE MAP -->
+    <section class="card">
+        <h2>📍 Live Map</h2>
+        <p>Shows nearest police stations.</p>
+        <div id="map"></div>
+        <button onclick="loadMap()">Reload Map</button>
+    </section>
+
+    <!-- ✅ VOICE ACTIVATED SOS -->
+    <section class="card">
+        <h2>🎤 Voice-Activated SOS</h2>
+        <p>Say: <b>"help me"</b> or <b>"SOS"</b></p>
+        <button onclick="startVoice()">Activate Voice SOS</button>
+        <p id="voiceStatus"></p>
+    </section>
+
+    <!-- ✅ CHATBOT -->
+    <section class="card">
+        <h2>🤖 Safety Chatbot</h2>
+
+        <div class="chatbox">
+            <div id="chatLog"></div>
+            <input id="chatInput" type="text"
+                placeholder="Ask something..."
+                onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </section>
+
+
+        <button onclick="locationChange()">View ESP32 Cam Gallery</button>
+
+</div>
+
+<!-- ✅ Leaflet JS -->
+<audio id="siren" src="https://www.fesliyanstudios.com/play-mp3/4380" preload="auto"></audio>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script src="app.js"></script>
+
+</body>
+</html>
